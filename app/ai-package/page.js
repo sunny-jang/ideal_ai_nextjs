@@ -12,17 +12,8 @@ const CONTACT_EMAIL = 'eunseon@ideal-tech.co.kr'
 const CONTACT_TEL = '+821076529798'
 const CONTACT_TEL_LABEL = '010-7652-9798'
 
-function inquiryHref(planName) {
-  const subject = planName ? `[AI 구축 패키지 문의] ${planName}` : '[AI 구축 패키지 문의] 도입 상담 / 견적 요청'
-  const body = [
-    '기관(회사)명:',
-    '담당자 / 연락처:',
-    `관심 패키지: ${planName ?? ''}`,
-    '도입 목적 및 대상 문서(대략적인 분량):',
-    '희망 일정 / 예산:',
-  ].join('\n')
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-}
+const KAKAO_CHAT_URL = 'https://pf.kakao.com/_mYxfDX/chat'
+const kakaoLinkProps = { href: KAKAO_CHAT_URL, target: '_blank', rel: 'noopener noreferrer' }
 
 const plans = [
   {
@@ -103,8 +94,8 @@ const reasons = [
 const dataHub = {
   name: '데이터허브 구축',
   summary: 'ERP, 파일서버, 그룹웨어, 엑셀 등에 흩어진 사내 데이터를 한곳에 모으고 정리해, AI가 바로 검색·활용할 수 있는 기반을 만듭니다. 엔터프라이즈 레거시 연동형의 선행 단계로 권장합니다.',
-  price: '1,290만 원 ~',
-  priceNote: '연계 데이터 소스 3개 기준 · 소스 추가 시 별도 산정 · VAT 별도',
+  price: '별도 협의',
+  priceNote: '연계 데이터 소스 수와 데이터 양에 따라 산정 · VAT 별도',
   features: [
     { title: '데이터 수집·연계', desc: 'ERP · DB · 파일서버 · 그룹웨어 문서를 주기적으로 수집하는 파이프라인' },
     { title: '정제·표준화', desc: '중복 제거, 형식 통일, 메타데이터·분류 체계 정리' },
@@ -172,7 +163,7 @@ export default function AiPackagePage() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#packages">패키지 비교 <span>→</span></a>
-            <a className="btn btn-secondary" href={inquiryHref()}>도입 문의 / 견적 요청 <span>→</span></a>
+            <a className="btn btn-secondary" {...kakaoLinkProps}>카카오톡 도입 상담 <span>→</span></a>
           </div>
         </div>
         <div className="pkg-hero-badges" aria-label="대상별 강점">
@@ -219,7 +210,7 @@ export default function AiPackagePage() {
 
               <p className="pkg-fit"><span>추천 용도</span>{plan.fit}</p>
 
-              <a className={`btn ${plan.featured ? 'btn-primary' : 'btn-secondary'} pkg-cta`} href={inquiryHref(plan.name)}>
+              <a className={`btn ${plan.featured ? 'btn-primary' : 'btn-secondary'} pkg-cta`} {...kakaoLinkProps}>
                 {plan.key === 'enterprise' ? '맞춤 견적 요청' : '이 패키지 문의'} <span>→</span>
               </a>
             </article>
@@ -239,7 +230,7 @@ export default function AiPackagePage() {
             </div>
             <p className="pkg-price-note">{dataHub.priceNote}</p>
             <p className="pkg-addon-pairs">{dataHub.pairs}</p>
-            <a className="btn btn-secondary pkg-addon-cta" href={inquiryHref(`애드온 - ${dataHub.name}`)}>
+            <a className="btn btn-secondary pkg-addon-cta" {...kakaoLinkProps}>
               데이터허브 상담 요청 <span>→</span>
             </a>
           </div>
@@ -335,7 +326,7 @@ export default function AiPackagePage() {
             이메일 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · 전화 <a href={`tel:${CONTACT_TEL}`}>{CONTACT_TEL_LABEL}</a>
           </p>
         </div>
-        <a href={inquiryHref()}>도입 문의 / 견적 요청 <span>→</span></a>
+        <a {...kakaoLinkProps}>카카오톡으로 상담하기 <span>→</span></a>
       </section>
     </main>
   )
