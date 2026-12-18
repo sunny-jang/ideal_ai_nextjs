@@ -1,17 +1,16 @@
-export const metadata = {
-  title: '기업·공공기관용 AI 구축 패키지: SaaS · 온프레미스 · 레거시 연동',
-  description: '보안·내부망·책임·유지보수까지 포함한 기업/기관 전용 AI 패키지. SaaS 클라우드형, 온프레미스 내부망 구축형, 엔터프라이즈 레거시 연동형 3종. 여성기업·창업기업 확인서 보유로 5,000만 원 이하 1인 견적 수의계약 가능.',
-  alternates: { canonical: 'https://ideal-tech.co.kr/ai-package' },
-  openGraph: {
-    title: '기업·공공기관용 AI 구축 패키지 | Ideal AI',
-    description: '단순 챗봇이 아닌, 내부망 보안·사내 데이터 연동·1년 유지보수까지 책임지는 AI 구축 패키지.',
-    url: 'https://ideal-tech.co.kr/ai-package',
-  },
-}
+import { buildMetadata } from '@/lib/seo'
 
-const CONTACT_EMAIL = 'esunbest@gmail.com'
-const CONTACT_TEL = '+821035419798'
-const CONTACT_TEL_LABEL = '010-3541-9798'
+export const metadata = buildMetadata({
+  title: '기업·공공기관용 AI 구축 패키지: SaaS · 온프레미스 · 레거시 연동',
+  description: '보안·내부망·책임·유지보수까지 포함한 기업/기관 전용 AI 패키지. SaaS 클라우드형, 온프레미스 내부망 구축형, 엔터프라이즈 레거시 연동형 3종과 데이터허브 애드온. 공공기관은 5,000만 원 이하 1인 견적 수의계약 가능.',
+  path: '/ai-package',
+  ogTitle: '기업·공공기관용 AI 구축 패키지 | Ideal AI',
+  ogDescription: '단순 챗봇이 아닌, 내부망 보안·사내 데이터 연동·1년 유지보수까지 책임지는 AI 구축 패키지.',
+})
+
+const CONTACT_EMAIL = 'eunseon@ideal-tech.co.kr'
+const CONTACT_TEL = '+821076529798'
+const CONTACT_TEL_LABEL = '010-7652-9798'
 
 function inquiryHref(planName) {
   const subject = planName ? `[AI 구축 패키지 문의] ${planName}` : '[AI 구축 패키지 문의] 도입 상담 / 견적 요청'
@@ -30,17 +29,17 @@ const plans = [
     key: 'saas',
     tier: 'Starter',
     name: 'SaaS 클라우드형',
-    summary: '공개 문서 기반 대국민·고객 안내 챗봇을 서버 설치 없이 바로 시작합니다.',
+    summary: '공개 문서 기반 고객·대국민 안내 챗봇을 서버 설치 없이 바로 시작합니다.',
     price: '290만 ~ 490만 원',
     priceUnit: '/ 연',
     priceNote: 'VAT 별도 · 연 단위 이용',
     features: [
-      '공개 문서·대국민/고객 안내용 RAG 챗봇',
+      '공개 문서 기반 고객·대국민 안내용 RAG 챗봇',
       '별도 서버 설치 없이 전용 웹 URL 즉시 제공',
       '문서 임베딩 초기 세팅 포함',
       '1년 운영 · 문서 업데이트 포함',
     ],
-    fit: '홈페이지 FAQ, 민원·고객 안내, 공개 규정 검색',
+    fit: '홈페이지 FAQ, 고객 문의·민원 안내, 공개 규정 검색',
     featured: false,
   },
   {
@@ -115,11 +114,40 @@ const dataHub = {
   pairs: '온프레미스 내부망 구축형 · 엔터프라이즈 레거시 연동형과 함께 도입 가능',
 }
 
+const audiences = [
+  {
+    key: 'enterprise',
+    label: 'FOR ENTERPRISE',
+    title: '기업 고객',
+    desc: '사내 문서와 업무 시스템을 그대로 활용하면서, 데이터는 회사 밖으로 내보내지 않습니다.',
+    points: [
+      '작은 범위 PoC로 먼저 효과 확인 후 확대',
+      '1회 구축 또는 연간 계약 중 선택',
+      '계약서 · 세금계산서 발행, 표준 계약 절차',
+      'ERP · 그룹웨어 · 사내 DB 연동까지 단계적 확장',
+    ],
+  },
+  {
+    key: 'public',
+    label: 'FOR PUBLIC SECTOR',
+    title: '공공기관',
+    desc: '여성기업·창업기업 확인서를 보유해, 추정가격 5,000만 원 이하 사업은 1인 견적 수의계약으로 진행할 수 있습니다.',
+    points: [
+      '5,000만 원 이하 1인 견적 수의계약 가능',
+      '견적서 · 사업자등록증 · 확인서 사본 등 계약 서류 준비 지원',
+      '폐쇄망 · 내부망 설치로 보안 요건 대응',
+      '검수 · 하자보수 등 계약 이행 책임 명확',
+    ],
+    footnote: '※ 수의계약 적용 여부와 한도는 발주 기관의 계약 기준 및 관련 규정에 따라 다를 수 있습니다.',
+  },
+]
+
 const steps = [
-  { title: '도입 상담', desc: '대상 문서, 사용자, 보안 요건 확인' },
-  { title: '견적 · 계약', desc: '패키지 확정, 수의계약 서류 지원' },
-  { title: '구축 · 학습', desc: '설치, 문서 임베딩, 권한 설정' },
-  { title: '검수 · 운영', desc: '교육, 검수 후 1년 유지보수' },
+  { title: '도입 상담', desc: '대상 문서, 사용자 수, 보안 요건을 확인하고 맞는 패키지를 제안합니다.' },
+  { title: '견적 · 계약', desc: '견적서를 드리고, 기업은 계약서·세금계산서, 기관은 수의계약 서류까지 지원합니다.' },
+  { title: '구축 · 학습', desc: '클라우드 또는 내부망에 설치하고, 문서 임베딩과 권한 설정을 진행합니다.' },
+  { title: '검수 · 교육', desc: '실제 질문으로 답변 품질을 함께 검수하고, 관리자·사용자 교육을 진행합니다.' },
+  { title: '운영 · 유지보수', desc: '1년간 하자보수, 문서 업데이트, 장애 대응을 책임집니다.' },
 ]
 
 function CheckIcon() {
@@ -147,9 +175,14 @@ export default function AiPackagePage() {
             <a className="btn btn-secondary" href={inquiryHref()}>도입 문의 / 견적 요청 <span>→</span></a>
           </div>
         </div>
-        <div className="pkg-hero-badges" aria-label="계약 자격">
+        <div className="pkg-hero-badges" aria-label="대상별 강점">
           <div className="pkg-badge-card">
-            <span className="pkg-badge-label">공공기관 수의계약</span>
+            <span className="pkg-badge-label">기업</span>
+            <strong>사내 문서·ERP 연동,<br />외부 유출 없는 내부망 AI</strong>
+            <span className="pkg-badge-sub">PoC부터 단계적 확장</span>
+          </div>
+          <div className="pkg-badge-card">
+            <span className="pkg-badge-label">공공기관</span>
             <strong>5,000만 원 이하<br />1인 견적 수의계약 가능</strong>
             <span className="pkg-badge-sub">여성기업 · 창업기업 확인서 보유</span>
           </div>
@@ -246,26 +279,46 @@ export default function AiPackagePage() {
         </div>
       </section>
 
-      {/* PUBLIC PROCUREMENT + PROCESS */}
-      <section className="inner-section pt-0" id="procurement">
-        <div className="pkg-procure">
-          <div className="pkg-procure-copy">
-            <p className="eyebrow">FOR PUBLIC SECTOR</p>
-            <h2 className="pkg-procure-title">공공기관 도입,<br /><span>계약 절차까지 간단하게</span></h2>
-            <p>
-              Ideal AI는 여성기업·창업기업 확인서를 보유하고 있어, 추정가격 5,000만 원 이하 사업은
-              1인 견적 수의계약으로 진행할 수 있습니다. 견적서, 사업자·확인서 사본 등 계약에 필요한 서류를 함께 준비해 드립니다.
-            </p>
-            <p className="pkg-footnote">※ 수의계약 적용 여부와 한도는 발주 기관의 계약 기준 및 관련 규정에 따라 다를 수 있습니다.</p>
-          </div>
+      {/* HOW TO ADOPT */}
+      <section className="inner-section pt-0" id="adoption">
+        <div className="section-header">
+          <p className="eyebrow">HOW TO ADOPT</p>
+          <h2>기업도 기관도, <span>도입 방식에 맞춰</span></h2>
+          <p>같은 패키지라도 계약과 도입 방식은 다릅니다. 조직에 맞는 방식으로 진행합니다.</p>
+        </div>
 
-          <ol className="pkg-steps">
-            {steps.map((s, i) => (
-              <li key={s.title}>
+        <div className="pkg-audience-grid">
+          {audiences.map(a => (
+            <div key={a.key} className="pkg-audience-card">
+              <div className="pkg-tier">{a.label}</div>
+              <h3>{a.title}</h3>
+              <p className="pkg-audience-desc">{a.desc}</p>
+              <ul className="pkg-features">
+                {a.points.map(pt => (
+                  <li key={pt}><CheckIcon />{pt}</li>
+                ))}
+              </ul>
+              {a.footnote && <p className="pkg-footnote">{a.footnote}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="inner-section pt-0" id="process">
+        <div className="pkg-process-wrap">
+          <div className="section-header">
+            <p className="eyebrow">PROCESS</p>
+            <h2>도입 <span>진행 절차</span></h2>
+            <p>상담부터 운영까지 한 팀이 끝까지 맡습니다.</p>
+          </div>
+          <ol className="pkg-process">
+            {steps.map((st, i) => (
+              <li key={st.title}>
                 <span className="pkg-step-num">{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <strong>{s.title}</strong>
-                  <p>{s.desc}</p>
+                  <strong>{st.title}</strong>
+                  <p>{st.desc}</p>
                 </div>
               </li>
             ))}
@@ -277,7 +330,7 @@ export default function AiPackagePage() {
       <section className="cta" id="contact">
         <div>
           <p className="eyebrow">GET A QUOTE</p>
-          <h3>우리 기관에 맞는 패키지,<br />견적부터 받아보세요.</h3>
+          <h3>우리 회사·기관에 맞는 패키지,<br />견적부터 받아보세요.</h3>
           <p className="pkg-cta-sub">
             이메일 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · 전화 <a href={`tel:${CONTACT_TEL}`}>{CONTACT_TEL_LABEL}</a>
           </p>

@@ -2564,7 +2564,9 @@ html, body {
    AI PACKAGE PAGE (기업·공공기관용 AI 구축 패키지)
    ============================================================ */
 
-.pkg-hero-badges { @apply relative flex justify-end; z-index: 5; }
+.pkg-hero-badges { @apply relative flex flex-col items-end; gap: 14px; z-index: 5; padding-left: 32px; min-width: 0; }
+.pkg-hero-badges .pkg-badge-card { width: 100%; }
+.pkg-badge-card, .pkg-badge-card * { word-break: keep-all; overflow-wrap: break-word; }
 
 .pkg-badge-card {
   @apply flex flex-col border;
@@ -2659,48 +2661,6 @@ html, body {
 }
 .pkg-why-ours { margin: 0; font-size: 16px; line-height: 1.75; color: var(--ink); }
 
-/* Public procurement */
-.pkg-procure {
-  @apply grid items-center border;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 48px;
-  padding: 52px;
-  border-radius: 30px;
-  background: rgba(255,255,255,0.65);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border-color: rgba(103,82,180,0.1);
-}
-.pkg-procure-title {
-  margin: 0 0 18px;
-  font-size: clamp(26px, 2.6vw, 38px); line-height: 1.3; letter-spacing: -1.4px; font-weight: 800;
-}
-.pkg-procure-title span {
-  background: linear-gradient(90deg, var(--pink), var(--purple));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.pkg-procure-copy > p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
-.pkg-procure-copy > p.pkg-footnote { margin-top: 14px; font-size: 13px; color: #8a91a6; }
-
-.pkg-steps { list-style: none; padding: 0; margin: 0; @apply flex flex-col; gap: 14px; }
-.pkg-steps li {
-  @apply flex items-center border;
-  gap: 18px;
-  padding: 18px 22px;
-  border-radius: 18px;
-  background: rgba(255,255,255,0.9);
-  border-color: rgba(103,82,180,0.1);
-  @apply shadow-pill;
-}
-.pkg-step-num {
-  @apply grid place-items-center text-white flex-shrink-0;
-  width: 42px; height: 42px; border-radius: 14px;
-  font-size: 14px; font-weight: 800;
-  background: linear-gradient(145deg, var(--pink), var(--purple));
-  @apply shadow-process-node;
-}
-.pkg-steps strong { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
-.pkg-steps p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-
 .pkg-cta-sub { margin: 14px 0 0; font-size: 15px; color: #4a3d7a; }
 .pkg-cta-sub a { white-space: nowrap; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -2708,23 +2668,22 @@ html, body {
   .pkg-grid { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; gap: 28px; }
   .pkg-summary { min-height: 0; }
   .pkg-why-grid { grid-template-columns: 1fr; }
-  .pkg-procure { grid-template-columns: 1fr; gap: 32px; padding: 40px; }
 }
 
 @media (max-width: 860px) {
-  .pkg-hero-badges { justify-content: flex-start; margin-top: 28px; }
+  .pkg-hero-badges { @apply flex-row items-stretch; padding-left: 0; margin-top: 28px; }
+  .pkg-hero-badges .pkg-badge-card { flex: 1 1 0; max-width: none; }
   .pkg-card { padding: 36px 24px 26px; }
-  .pkg-procure { padding: 32px 24px; }
 }
 
 @media (max-width: 560px) {
+  .pkg-hero-badges { @apply flex-col; }
   .pkg-badge-card { padding: 22px 20px; }
   .pkg-badge-card strong { font-size: 20px; }
   .pkg-card { padding: 32px 18px 22px; }
   .pkg-card h3 { font-size: 23px; }
   .pkg-features li { font-size: 15px; }
   .pkg-why-card { padding: 24px 20px; }
-  .pkg-steps li { padding: 14px 16px; gap: 14px; }
   .pkg-cta { max-width: none; }
 }
 
@@ -2773,4 +2732,62 @@ html, body {
   .pkg-addon-head h3 { font-size: 23px; }
   .pkg-addon-features { grid-template-columns: 1fr; gap: 10px; }
   .pkg-addon-features li { padding: 16px; }
+}
+
+/* AI package: adoption by audience + process */
+.pkg-audience-grid { @apply grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.pkg-audience-card {
+  @apply flex flex-col border rounded-3xl;
+  padding: 36px 32px;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-color: rgba(103,82,180,0.1);
+  @apply shadow-glass-lg;
+}
+.pkg-audience-card h3 { margin: 0 0 10px; font-size: 26px; font-weight: 800; letter-spacing: -0.8px; }
+.pkg-audience-desc { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.pkg-audience-card .pkg-features { flex: none; }
+.pkg-audience-card .pkg-footnote { margin: 18px 0 0; font-size: 13px; color: #8a91a6; }
+
+.pkg-process-wrap {
+  padding: 52px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(103,82,180,0.1);
+}
+.pkg-process { list-style: none; padding: 0; margin: 0; @apply grid relative; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.pkg-process::before {
+  content: ""; @apply absolute;
+  top: 21px; left: 10%; right: 10%; height: 2px;
+  background: linear-gradient(90deg, rgba(239,71,188,0.35), rgba(112,73,246,0.35));
+}
+.pkg-step-num {
+  @apply grid place-items-center text-white flex-shrink-0;
+  width: 42px; height: 42px; border-radius: 14px;
+  font-size: 14px; font-weight: 800;
+  background: linear-gradient(145deg, var(--pink), var(--purple));
+  @apply shadow-process-node;
+}
+.pkg-process li { @apply relative flex flex-col items-center text-center; padding: 0 6px; }
+.pkg-process .pkg-step-num { margin-bottom: 16px; position: relative; z-index: 1; }
+.pkg-process strong { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 8px; }
+.pkg-process p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+
+@media (max-width: 1180px) {
+  .pkg-badge-card { padding: 22px 24px; }
+  .pkg-badge-card strong { font-size: 19px; }
+  .pkg-process { grid-template-columns: 1fr; gap: 12px; }
+  .pkg-process::before { top: 21px; bottom: 21px; left: 21px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, rgba(239,71,188,0.35), rgba(112,73,246,0.35)); }
+  .pkg-process li { @apply flex-row items-start text-left; gap: 16px; padding: 0; }
+  .pkg-process li strong { margin-bottom: 4px; }
+  .pkg-process .pkg-step-num { margin-bottom: 0; }
+}
+@media (max-width: 860px) {
+  .pkg-audience-grid { grid-template-columns: 1fr; }
+  .pkg-process-wrap { padding: 32px 24px; }
+}
+@media (max-width: 560px) {
+  .pkg-audience-card { padding: 26px 18px; }
+  .pkg-audience-card h3 { font-size: 23px; }
 }
