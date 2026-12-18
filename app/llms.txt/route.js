@@ -4,7 +4,7 @@ import { posts } from '@/lib/posts'
 // https://llmstxt.org 형식. 블로그 목록은 lib/posts.js에서 자동 생성됩니다.
 export const dynamic = 'force-static'
 
-const BASE = 'https://ideal-tech.co.kr'
+const BASE = 'https://www.ideal-tech.co.kr'
 const oneLine = (s = '') => String(s).replace(/\s+/g, ' ').trim()
 
 export function GET() {

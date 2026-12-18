@@ -4,7 +4,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ScrollObserver from '@/components/ScrollObserver'
 
-const BASE = 'https://ideal-tech.co.kr'
+const BASE = 'https://www.ideal-tech.co.kr'
 const GA_MEASUREMENT_ID = 'G-VZGF5EVHZH'
 
 export const metadata = {

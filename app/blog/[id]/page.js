@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { posts, getPost } from '@/lib/posts'
 import { buildMetadata } from '@/lib/seo'
 
-const SITE_URL = 'https://ideal-tech.co.kr'
+const SITE_URL = 'https://www.ideal-tech.co.kr'
 
 export async function generateStaticParams() {
   return posts.map(p => ({ id: String(p.id) }))
