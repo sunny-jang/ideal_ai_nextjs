@@ -7,6 +7,7 @@ const links = {
     { label: 'AI Automation', href: '/services' },
     { label: 'Data & AI Engineering', href: '/services' },
     { label: 'AI Consulting', href: '/services' },
+    { label: '기업·기관 AI 구축 패키지', href: '/ai-package' },
   ],
   회사: [
     { label: 'About Us', href: '/about' },

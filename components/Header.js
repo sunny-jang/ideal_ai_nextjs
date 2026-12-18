@@ -6,10 +6,10 @@ import { useState } from 'react'
 import Image from 'next/image'
 
 const navLinks = [
-  { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
   { href: '/services', label: 'Services' },
   { href: '/solutions', label: 'Solutions' },
+  { href: '/ai-package', label: 'AI Package' },
   { href: '/cases', label: 'Case Studies' },
   { href: '/blog', label: 'Blog' },
 ]
